@@ -1,0 +1,377 @@
+# Umbriel desktop profile. Original three-monitor layout.
+# Documentation: https://docs.noctalia.dev/umbriel/
+# Validate with: umbriel config validate
+# Only Umbriel settings belong here. Noctalia's OSD and bar are separate.
+
+[include]
+files = []
+
+[include.optional]
+files = []
+
+[general]
+autostart = ["noctalia"]
+mod_key = "Super"
+xwayland = true
+xwayland_primary_output = "DP-2"
+show_cheatsheet = false
+
+# Original monitor geometry: review connector names and supported modes.
+[output.DP-1]
+mode = "1920x1080@165"
+position = [0, 420]
+scale = 1.0
+workspaces = ["0"]
+layout.mode = "dwindle"
+
+[output.DP-2]
+mode = "2560x1440@180"
+position = [1920, 240]
+scale = 1.0
+focus_at_startup = true
+workspaces = ["1", "2", "3", "4", "5", "6", "7"]
+layout.mode = "scrolling"
+
+[output.HDMI-A-1]
+mode = "1920x1080@60"
+position = [4480, 0]
+scale = 1.0
+transform = "90"
+workspaces = ["8", "9"]
+layout.mode = "dwindle"
+
+# Use one named scrolling column on the portrait media workspace so its
+# clients can be ordered independently of the order in which they launch.
+[[workspace]]
+name = "8"
+output = "HDMI-A-1"
+layout.mode = "scrolling"
+layout.scrolling.default_extent_fraction = 1.0
+
+# Appearance and layout
+[appearance]
+border_width = 2
+corner_radius = 11
+
+[appearance.blur]
+radius = 3
+
+[layout]
+mode = "scrolling"
+gap = 8
+extent_presets = [0.333, 0.5, 0.667, 1.0]
+
+[layout.scrolling]
+default_extent_fraction = 0.5
+
+[layout.dwindle]
+preserve_split = true
+
+# Fixed-duration curves instead of the default spring movement.
+[animation.windows_in]
+style = "popin"
+scale = 0.94
+curve = "easeout"
+duration_ms = 200
+
+[animation.windows_out]
+style = "popin"
+scale = 0.96
+curve = "easeout"
+duration_ms = 160
+
+[animation.windows_move]
+curve = "easeout"
+duration_ms = 220
+
+[animation.windows_resize]
+curve = "easeout"
+duration_ms = 220
+
+[animation.workspaces]
+style = "slide"
+curve = "easeout"
+duration_ms = 240
+
+[animation.windows_opacity]
+curve = "easeout"
+duration_ms = 180
+
+[input.keyboard]
+layout = "us,ru"
+variant = ""
+options = "grp:alt_shift_toggle"
+repeat_rate = 35
+repeat_delay = 300
+numlock_toggle = true
+track_layout = "global"
+
+[input.focus]
+follows_mouse = "sloppy"
+
+# Defining [keybinds] replaces Umbriel's default keybind set.
+[keybinds]
+# Applications. Optional programs are launched only if installed.
+"Mod+Return" = { action = "spawn ghostty", repeat = false }
+"Mod+Shift+Return" = { action = "spawn $HOME/.config/umbriel/app-launch.sh sublime", repeat = false }
+"Mod+B" = { action = "spawn $HOME/.config/umbriel/app-launch.sh browser", repeat = false }
+"Mod+Y" = { action = "spawn xdg-open https://www.youtube.com", repeat = false }
+"Mod+I" = { action = "spawn xdg-open https://chatgpt.com", repeat = false }
+"Mod+G" = { action = "spawn xdg-open https://github.com", repeat = false }
+"Mod+Shift+A" = { action = "spawn xdg-open https://chat.deepseek.com", repeat = false }
+"Mod+A" = { action = "spawn xdg-open https://chat.deepseek.com", repeat = false }
+"Mod+U" = { action = "spawn xdg-open https://app.plane.so", repeat = false }
+"Mod+Shift+V" = { action = "spawn $HOME/.config/umbriel/app-launch.sh codium", repeat = false }
+"Mod+T" = { action = "spawn $HOME/.config/umbriel/app-launch.sh telegram", repeat = false }
+"Mod+Shift+D" = { action = "spawn $HOME/.config/umbriel/app-launch.sh discord", repeat = false }
+"Mod+E" = { action = "spawn luciole", repeat = false }
+"Mod+O" = { action = "spawn $HOME/.config/umbriel/app-launch.sh obsidian", repeat = false }
+"Mod+M" = { action = "spawn $HOME/.config/umbriel/app-launch.sh spotify", repeat = false }
+"Mod+Shift+K" = { action = "spawn ghostty -e calcurse", repeat = false }
+
+# Shell, session and screenshots
+"Mod+D" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+C" = { action = "spawn noctalia msg panel-toggle launcher /calc", repeat = false }
+"Mod+semicolon" = { action = "spawn noctalia msg panel-toggle launcher /emo", repeat = false }
+"Alt+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
+"Mod+X" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
+"Mod+Shift+L" = { action = "spawn noctalia msg session lock", repeat = false }
+"Mod+Shift+Cyrillic_de" = { action = "spawn noctalia msg session lock", repeat = false }
+"Mod+P" = { action = "spawn noctalia msg bar-toggle", repeat = false }
+"Mod+W" = { action = "spawn noctalia msg wallpaper-random", repeat = false }
+"Mod+Shift+W" = { action = "spawn noctalia msg panel-toggle wallpaper", repeat = false }
+"Mod+Shift+R" = { action = "config-reload", repeat = false }
+"Mod+Escape" = { action = "session-quit", repeat = false }
+"Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+"Mod+F1" = { action = "cheatsheet-toggle", repeat = false }
+"Print" = { action = "spawn python3 $HOME/.config/umbriel/screenshot.py", repeat = false }
+"Mod+Shift+S" = { action = "spawn python3 $HOME/.config/umbriel/screenshot.py", repeat = false }
+"Mod+S" = { action = "spawn python3 $HOME/.config/umbriel/screenshot.py", repeat = false }
+"Mod+Cyrillic_yeru" = { action = "spawn python3 $HOME/.config/umbriel/screenshot.py", repeat = false }
+"Mod+Shift+Cyrillic_yeru" = { action = "spawn python3 $HOME/.config/umbriel/screenshot.py", repeat = false }
+"Mod+Print" = { action = "spawn noctalia msg screenshot-fullscreen --no-annotate --copy-to-clipboard --no-save-to-file --no-pipe-to-command all", repeat = false }
+
+# Local focus; Ctrl+arrows explicitly switch outputs.
+"Mod+Left" = "window-focus-left"
+"Mod+Right" = "window-focus-right"
+"Mod+Up" = "window-focus-up"
+"Mod+Down" = "window-focus-down"
+"Mod+H" = "window-focus-left"
+"Mod+Cyrillic_er" = "window-focus-left"
+"Mod+J" = "window-focus-down"
+"Mod+Cyrillic_o" = "window-focus-down"
+"Mod+K" = "window-focus-up"
+"Mod+Cyrillic_el" = "window-focus-up"
+"Mod+L" = "window-focus-right"
+"Mod+Cyrillic_de" = "window-focus-right"
+"Mod+Ctrl+Left" = "output-focus-left"
+"Mod+Ctrl+Right" = "output-focus-right"
+"Mod+Ctrl+Up" = "output-focus-up"
+"Mod+Ctrl+Down" = "output-focus-down"
+"Mod+Shift+Left" = "window-move-or-output-left"
+"Mod+Shift+Right" = "window-move-or-output-right"
+"Mod+Shift+Up" = "window-move-or-output-up"
+"Mod+Shift+Down" = "window-move-or-output-down"
+
+# Familiar window state controls plus Umbriel-specific controls.
+"Mod+Q" = { action = "window-close", repeat = false }
+"Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+Space" = { action = "window-toggle-floating", repeat = false }
+"Mod+Shift+E" = { action = "layout-toggle-split", repeat = false }
+"Mod+Ctrl+F" = { action = "window-toggle-maximize", repeat = false }
+"Mod+Ctrl+Shift+F" = { action = "window-toggle-maximize-to-edges", repeat = false }
+"Mod+Ctrl+P" = { action = "window-toggle-pinned", repeat = false }
+"Mod+Shift+H" = { action = "workspace-set-layout toggle scrolling dwindle", repeat = false }
+"Mod+Shift+Cyrillic_er" = { action = "workspace-set-layout toggle scrolling dwindle", repeat = false }
+"Mod+Tab" = { action = "overview-toggle", repeat = false }
+"Mod+Ctrl+R" = { action = "window-cycle-primary-extent", repeat = false }
+"Mod+Ctrl+Shift+R" = { action = "window-cycle-primary-extent-back", repeat = false }
+"Mod+Minus" = "window-modify-primary-extent -0.02"
+"Mod+Equal" = "window-modify-primary-extent +0.02"
+"Mod+Ctrl+Minus" = "window-modify-secondary-extent -0.02"
+"Mod+Ctrl+Equal" = "window-modify-secondary-extent +0.02"
+# Scrolling: arm one-shot placement below the current tile. Normal placement resumes after the next window or timeout.
+# Install next-split.py before using these bindings. Manual consume remains on Mod+Comma.
+"Mod+V" = { action = "spawn python3 $HOME/.config/umbriel/next-split.py vertical", repeat = false }
+"Mod+Cyrillic_em" = { action = "spawn python3 $HOME/.config/umbriel/next-split.py vertical", repeat = false }
+# When focused on a stacked window, split it out into a column to the right.
+# On a singleton, this action may instead consume the right-hand neighbor.
+"Mod+Alt+H" = { action = "window-consume-or-expel-right", repeat = false }
+"Mod+Comma" = "window-consume-left"
+"Mod+Period" = "window-consume-right"
+"Mod+Ctrl+Comma" = "window-consume-from-left"
+"Mod+Ctrl+Period" = "window-consume-from-right"
+"Mod+Ctrl+W" = { action = "column-toggle-tabbed", repeat = false }
+"Mod+Alt+Right" = "column-focus-tab-next"
+"Mod+Alt+Left" = "column-focus-tab-previous"
+"Mod+WheelUp" = "window-focus-left"
+"Mod+WheelDown" = "window-focus-right"
+
+# i3-style resize mode. The delta is a fraction, not pixels.
+"Mod+R" = { action = "submap resize", repeat = false }
+"Mod+Cyrillic_ka" = { action = "submap resize", repeat = false }
+"submap[resize],Left" = "window-modify-primary-extent -0.02"
+"submap[resize],Right" = "window-modify-primary-extent +0.02"
+"submap[resize],Up" = "window-modify-secondary-extent -0.02"
+"submap[resize],Down" = "window-modify-secondary-extent +0.02"
+"submap[resize],H" = "window-modify-primary-extent -0.02"
+"submap[resize],L" = "window-modify-primary-extent +0.02"
+"submap[resize],K" = "window-modify-secondary-extent -0.02"
+"submap[resize],J" = "window-modify-secondary-extent +0.02"
+# Explicit Cyrillic keysyms for the same physical H/J/K/L keys.
+"submap[resize],Cyrillic_er" = "window-modify-primary-extent -0.02"
+"submap[resize],Cyrillic_de" = "window-modify-primary-extent +0.02"
+"submap[resize],Cyrillic_el" = "window-modify-secondary-extent -0.02"
+"submap[resize],Cyrillic_o" = "window-modify-secondary-extent +0.02"
+# Exact primary extent presets (width in horizontal scrolling).
+"submap[resize],1" = { action = "window-set-primary-extent 1.0", repeat = false }
+"submap[resize],2" = { action = "window-set-primary-extent 0.5", repeat = false }
+"submap[resize],3" = { action = "window-set-primary-extent 0.333", repeat = false }
+"submap[resize],4" = { action = "window-set-primary-extent 0.667", repeat = false }
+"submap[resize],Return" = { action = "submap reset", repeat = false }
+"submap[resize],Escape" = { action = "submap reset", repeat = false }
+"submap[resize],Mod+R" = { action = "submap reset", repeat = false }
+"submap[resize],Mod+Cyrillic_ka" = { action = "submap reset", repeat = false }
+
+# Named workspaces, not per-monitor positional indices.
+"Mod+0" = { action = "workspace-switch --name 0 --output DP-1", repeat = false }
+"Mod+Shift+0" = { action = "window-move-to-workspace-silent --name 0 --output DP-1", repeat = false }
+"Mod+1" = { action = "workspace-switch --name 1 --output DP-2", repeat = false }
+"Mod+Shift+1" = { action = "window-move-to-workspace-silent --name 1 --output DP-2", repeat = false }
+"Mod+2" = { action = "workspace-switch --name 2 --output DP-2", repeat = false }
+"Mod+Shift+2" = { action = "window-move-to-workspace-silent --name 2 --output DP-2", repeat = false }
+"Mod+3" = { action = "workspace-switch --name 3 --output DP-2", repeat = false }
+"Mod+Shift+3" = { action = "window-move-to-workspace-silent --name 3 --output DP-2", repeat = false }
+"Mod+4" = { action = "workspace-switch --name 4 --output DP-2", repeat = false }
+"Mod+Shift+4" = { action = "window-move-to-workspace-silent --name 4 --output DP-2", repeat = false }
+"Mod+5" = { action = "workspace-switch --name 5 --output DP-2", repeat = false }
+"Mod+Shift+5" = { action = "window-move-to-workspace-silent --name 5 --output DP-2", repeat = false }
+"Mod+6" = { action = "workspace-switch --name 6 --output DP-2", repeat = false }
+"Mod+Shift+6" = { action = "window-move-to-workspace-silent --name 6 --output DP-2", repeat = false }
+"Mod+7" = { action = "workspace-switch --name 7 --output DP-2", repeat = false }
+"Mod+Shift+7" = { action = "window-move-to-workspace-silent --name 7 --output DP-2", repeat = false }
+"Mod+8" = { action = "workspace-switch --name 8 --output HDMI-A-1", repeat = false }
+"Mod+Shift+8" = { action = "window-move-to-workspace-silent --name 8 --output HDMI-A-1", repeat = false }
+"Mod+9" = { action = "workspace-switch --name 9 --output HDMI-A-1", repeat = false }
+"Mod+Shift+9" = { action = "window-move-to-workspace-silent --name 9 --output HDMI-A-1", repeat = false }
+
+# Scratchpad.
+"Mod+Alt+Space" = { action = "scratchpad-toggle", repeat = false }
+"Mod+Alt+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
+"Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
+
+# Media and brightness.
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioPause" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true, repeat = false }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true, repeat = false }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+
+# Window rules: keep cached blur; expand a single tiled column to full width.
+[[window_rule]]
+blur = true
+blur_optimized = true
+
+[[window_rule]]
+match.is_alone = true
+default_maximize = true
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1020, height = 900 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+[[window_rule]]
+match.title = "^(Picture-in-Picture|Picture in picture)$"
+default_floating = true
+default_maximize = false
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+
+# Discord / Vesktop and related chat clients, then Spotify, then Telegram.
+[[window_rule]]
+match.app_id = "^(discord|Discord|vesktop|Vesktop|dev[.]vencord[.]Vesktop|com[.]discordapp[.]Discord|lolka|Lolka|deltachat-desktop|DeltaChat)$"
+match.is_dialog = false
+default_output = "HDMI-A-1"
+default_workspace = "8"
+default_floating = false
+default_focused = false
+default_scrolling_column = "media-station"
+default_scrolling_column_order = 10
+default_scrolling_extent = 1.0
+
+[[window_rule]]
+match.app_id = "^(Spotify|spotify|com[.]spotify[.]Client)$"
+match.is_dialog = false
+default_output = "HDMI-A-1"
+default_workspace = "8"
+default_floating = false
+default_focused = false
+default_scrolling_column = "media-station"
+default_scrolling_column_order = 20
+default_scrolling_extent = 1.0
+
+[[window_rule]]
+match.app_id = "^(org[.]telegram[.]desktop|telegram-desktop|TelegramDesktop|Telegram)$"
+match.is_dialog = false
+default_output = "HDMI-A-1"
+default_workspace = "8"
+default_floating = false
+default_focused = false
+default_scrolling_column = "media-station"
+default_scrolling_column_order = 30
+default_scrolling_extent = 1.0
+
+# Steam client windows (including login and news) and common game app IDs.
+[[window_rule]]
+match.app_id = "^(steam|Steam)$"
+default_output = "DP-2"
+default_workspace = "5"
+default_focused = false
+focus_on_activate = false
+
+[[window_rule]]
+match.app_id = "^(steam_app_[0-9]+|cs2|gamescope)$"
+default_output = "DP-2"
+default_workspace = "6"
+
+[[window_rule]]
+match.title = "^notificationtoasts_.+_desktop"
+default_position = { x = 0, y = 0, anchor = "bottom_right" }
+default_focused = false
+default_pinned = true
+
+[[window_rule]]
+match.app_id = "^(pavucontrol|Pavucontrol|org[.]pulseaudio[.]pavucontrol|nm-connection-editor|blueman-manager)$"
+default_floating = true
+default_floating_size = { width = 0.58, height = 0.66 }
+
+# Keep the Discord updater outside the scrolling column.
+[[window_rule]]
+match.app_id = "^discord$"
+match.title = "^Discord Updater$"
+default_floating = true
+default_maximize = false
+default_focused = false
+
+# Avoid live scene blur while panels or notifications cover moving windows.
+# Keep a cached blur for Noctalia surfaces.
+[[layer_rule]]
+match.namespace = '^noctalia-(bar-[^"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^"]*)$'
+blur = true
+blur_optimized = true
+blur_ignore_alpha = 0.4
+blur_popups = true
+
+# Avoid accidental overview activation while using the left/top screen edge.
+[hot_corners.top_left]
+enabled = false

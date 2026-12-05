@@ -1,0 +1,8 @@
+README.md
+install.sh
+packages.txt
+aur-packages.txt
+imgs
+imgs/**
+profiles
+profiles/**

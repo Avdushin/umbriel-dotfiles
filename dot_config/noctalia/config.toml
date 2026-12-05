@@ -1,0 +1,251 @@
+[audio]
+enable_notification_sounds = false
+enable_overdrive = true
+enable_power_sounds = false
+enable_volume_sounds = false
+
+[bar.default]
+center = [ "clock" ]
+end = [
+    "cpu",
+    "ram",
+    "small_gap",
+    "keyboard_layout",
+    "trash",
+    "bluetooth",
+
+    "volume",
+    "network",
+    "tray",
+    "notifications",
+    "session"
+]
+position = "top"
+scale = 1.1500000096857548
+start = [ "launcher", "workspaces" ]
+
+
+[bluetooth]
+connect_when_enabled = true
+
+[calendar]
+enabled = true
+
+# Connect your own calendar account in Settings.
+
+[control_center.media]
+show_visualizer = false
+
+[[control_center.shortcuts]]
+type = "wifi"
+
+[[control_center.shortcuts]]
+type = "audio"
+
+[[control_center.shortcuts]]
+type = "bluetooth"
+
+[[control_center.shortcuts]]
+type = "nightlight"
+
+[[control_center.shortcuts]]
+type = "notification"
+
+[[control_center.shortcuts]]
+type = "power_profile"
+
+[lockscreen]
+fingerprint = false
+transition_duration = 500
+
+# The standard login box adapts to connected displays.
+
+[notification]
+colorize_icons = true
+
+[osd.kinds]
+keyboard_layout = false
+lock_keys = false
+media = false
+privacy = false
+
+[plugins]
+enabled = [ "noctalia/umbriel-companion" ]
+
+[shell.keyboard_layout.custom_labels]
+"English (US)" = "🇺🇸"
+Russian = "🇷🇺"
+
+[shell.launcher]
+default_view = "all"
+pinned = [
+    "firefox",
+    "discord",
+    "spotify-launcher",
+    "com.mitchellh.ghostty",
+    "dev.noctalia.luciole",
+    "obsidian",
+    "screenkey",
+    "org.pulseaudio.pavucontrol",
+    "steam"
+]
+search_position = "top"
+sort_by_usage = false
+track_usage = false
+
+[shell.panel]
+session_placement = "floating"
+
+[shell.screenshot]
+annotate = false
+copy_to_clipboard = true
+pipe_to_command = false
+save_to_file = false
+
+[[shell.session.actions]]
+action = "lock"
+countdown_seconds = 0.0
+enabled = true
+shortcut = "1"
+variant = "default"
+
+[[shell.session.actions]]
+action = "logout"
+countdown_seconds = 0.0
+enabled = true
+shortcut = "2"
+variant = "default"
+
+[[shell.session.actions]]
+action = "lock_and_suspend"
+countdown_seconds = 0.0
+enabled = true
+label = "Сон"
+shortcut = "3"
+variant = "default"
+
+[[shell.session.actions]]
+action = "reboot"
+countdown_seconds = 0.0
+enabled = true
+shortcut = "4"
+variant = "default"
+
+[[shell.session.actions]]
+action = "shutdown"
+countdown_seconds = 0.0
+enabled = true
+shortcut = "5"
+variant = "destructive"
+
+[[shell.session.actions]]
+action = "command"
+command = "notify-send 'Noctalia' 'Custom session entry'"
+countdown_seconds = 0.0
+enabled = false
+variant = "default"
+
+[theme]
+builtin = "Noctalia"
+community_palette = "ADW"
+mode = "dark"
+
+[wallpaper]
+# Noctalia supplies its bundled wallpaper; choose your own in Settings.
+directory = ""
+
+[weather]
+enabled = false
+
+[widget.bluetooth]
+peek = false
+show_label = false
+type = "bluetooth"
+
+[widget.clock]
+anchor = true
+format = "{:%H:%M}"
+type = "clock"
+
+[widget.cpu]
+label_min_width = 32
+show_glyph = true
+show_value = true
+stat = "cpu_usage"
+type = "sysmon"
+visualization = "none"
+
+[widget.date_time]
+anchor = true
+format = "{:%d.%m.%Y  %H:%M}"
+type = "clock"
+
+[widget.keyboard_layout]
+display = "full"
+enabled = true
+hide_when_single_layout = false
+peek = false
+show_glyph = false
+show_label = true
+
+[widget.media_left]
+art_size = 16
+artist_first = true
+hide_when_no_media = true
+max_length = 280
+min_length = 80
+title_scroll = "on_hover"
+type = "media"
+
+[widget.media_right]
+art_size = 16
+artist_first = true
+hide_when_no_media = true
+max_length = 240
+min_length = 60
+title_scroll = "on_hover"
+type = "media"
+
+[widget.network]
+peek = false
+show_label = false
+show_vpn_label = false
+type = "network"
+vpn_status = "both"
+
+[widget.ram]
+label_min_width = 32
+show_glyph = true
+show_value = true
+stat = "ram_pct"
+type = "sysmon"
+visualization = "none"
+
+[widget.small_gap]
+interactive = false
+length = 10
+type = "spacer"
+
+[widget.trash]
+glyph = "trash"
+tooltip = "Double left-click: empty Trash permanently. Right-click: open Trash."
+type = "custom_button"
+
+    [widget.trash.actions]
+    left = 'exec python3 "$HOME/.config/noctalia/trash-click.py" left'
+    middle = "none"
+    right = 'exec python3 "$HOME/.config/noctalia/trash-click.py" right'
+
+[widget.tray]
+hidden = [ "nm-applet" ]
+
+[widget.volume]
+device = "output"
+show_label = true
+type = "volume"
+
+[widget.workspaces]
+hide_when_empty = false
+label_source = "id"
+monitors = []
+show_labels = true

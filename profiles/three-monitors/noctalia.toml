@@ -1,0 +1,396 @@
+[audio]
+enable_notification_sounds = false
+enable_overdrive = true
+enable_power_sounds = false
+enable_volume_sounds = false
+
+[bar.default]
+center = [ "clock" ]
+end = [
+    "cpu",
+    "ram",
+    "small_gap",
+    "keyboard_layout",
+    "trash",
+    "bluetooth",
+
+    "volume",
+    "network",
+    "tray",
+    "notifications",
+    "session"
+]
+position = "top"
+scale = 1.1500000096857548
+start = [ "launcher", "workspaces" ]
+
+    [bar.default.monitor.DP-1]
+    center = [ "date_time" ]
+    end = [ "cpu", "ram", "small_gap", "media_left" ]
+    position = "top"
+    start = [ "workspaces" ]
+
+    [bar.default.monitor.HDMI-A-1]
+    center = [ "date_time" ]
+    end = [ "cpu", "ram", "small_gap", "volume", "keyboard_layout" ]
+    margin_ends = 10
+    padding = 10
+    position = "bottom"
+    start = [ "workspaces", "small_gap", "media_right" ]
+    widget_spacing = 5
+
+[bluetooth]
+connect_when_enabled = true
+
+[calendar]
+enabled = true
+
+# Connect your own calendar account in Settings.
+
+[control_center.media]
+show_visualizer = false
+
+[[control_center.shortcuts]]
+type = "wifi"
+
+[[control_center.shortcuts]]
+type = "audio"
+
+[[control_center.shortcuts]]
+type = "bluetooth"
+
+[[control_center.shortcuts]]
+type = "nightlight"
+
+[[control_center.shortcuts]]
+type = "notification"
+
+[[control_center.shortcuts]]
+type = "power_profile"
+
+[lockscreen]
+fingerprint = false
+transition_duration = 500
+
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = [
+    "lockscreen-login-box@DP-1",
+    "lockscreen-login-box@HDMI-A-1",
+    "lockscreen-login-box@DP-2",
+    "lockscreen-widget-0000000000000001",
+    "lockscreen-widget-0000000000000002"
+]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
+    output = "DP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-2"]
+    box_height = 70.0
+    box_width = 400.0
+    cx = 1280.0
+    cy = 1262.0
+    output = "DP-2"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-2".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 0.7000000000000001
+        input_radius = 6.0
+        layout = "compact"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = false
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 540.0
+    cy = 1677.3333740234375
+    output = "HDMI-A-1"
+    placement_height = 1920.0
+    placement_width = 1080.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
+    box_height = 168.42578125
+    box_width = 393.1875
+    cx = 1280.0
+    cy = 315.787109375
+    output = "DP-2"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000001.settings]
+        background_opacity = 0.0
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000002]
+    box_height = 288.0
+    box_width = 736.0
+    cx = 1280.0
+    cy = 720.0
+    output = "DP-2"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "audio_visualizer"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000002.settings]
+        background_opacity = 0.0
+        bands = 32
+        show_when_idle = true
+
+[notification]
+colorize_icons = true
+
+[osd.kinds]
+keyboard_layout = false
+lock_keys = false
+media = false
+privacy = false
+
+[plugins]
+enabled = [ "noctalia/umbriel-companion" ]
+
+[shell.keyboard_layout.custom_labels]
+"English (US)" = "🇺🇸"
+Russian = "🇷🇺"
+
+[shell.launcher]
+default_view = "all"
+pinned = [
+    "firefox",
+    "discord",
+    "spotify-launcher",
+    "com.mitchellh.ghostty",
+    "dev.noctalia.luciole",
+    "obsidian",
+    "screenkey",
+    "org.pulseaudio.pavucontrol",
+    "steam"
+]
+search_position = "top"
+sort_by_usage = false
+track_usage = false
+
+[shell.panel]
+session_placement = "floating"
+
+[shell.screenshot]
+annotate = false
+copy_to_clipboard = true
+pipe_to_command = false
+save_to_file = false
+
+[[shell.session.actions]]
+action = "lock"
+countdown_seconds = 0.0
+enabled = true
+shortcut = "1"
+variant = "default"
+
+[[shell.session.actions]]
+action = "logout"
+countdown_seconds = 0.0
+enabled = true
+shortcut = "2"
+variant = "default"
+
+[[shell.session.actions]]
+action = "lock_and_suspend"
+countdown_seconds = 0.0
+enabled = true
+label = "Сон"
+shortcut = "3"
+variant = "default"
+
+[[shell.session.actions]]
+action = "reboot"
+countdown_seconds = 0.0
+enabled = true
+shortcut = "4"
+variant = "default"
+
+[[shell.session.actions]]
+action = "shutdown"
+countdown_seconds = 0.0
+enabled = true
+shortcut = "5"
+variant = "destructive"
+
+[[shell.session.actions]]
+action = "command"
+command = "notify-send 'Noctalia' 'Custom session entry'"
+countdown_seconds = 0.0
+enabled = false
+variant = "default"
+
+[theme]
+builtin = "Noctalia"
+community_palette = "ADW"
+mode = "dark"
+
+[wallpaper]
+# Noctalia supplies its bundled wallpaper; choose your own in Settings.
+directory = ""
+
+[weather]
+enabled = false
+
+[widget.bluetooth]
+peek = false
+show_label = false
+type = "bluetooth"
+
+[widget.clock]
+anchor = true
+format = "{:%H:%M}"
+type = "clock"
+
+[widget.cpu]
+label_min_width = 32
+show_glyph = true
+show_value = true
+stat = "cpu_usage"
+type = "sysmon"
+visualization = "none"
+
+[widget.date_time]
+anchor = true
+format = "{:%d.%m.%Y  %H:%M}"
+type = "clock"
+
+[widget.keyboard_layout]
+display = "full"
+enabled = true
+hide_when_single_layout = false
+peek = false
+show_glyph = false
+show_label = true
+
+[widget.media_left]
+art_size = 16
+artist_first = true
+hide_when_no_media = true
+max_length = 280
+min_length = 80
+title_scroll = "on_hover"
+type = "media"
+
+[widget.media_right]
+art_size = 16
+artist_first = true
+hide_when_no_media = true
+max_length = 240
+min_length = 60
+title_scroll = "on_hover"
+type = "media"
+
+[widget.network]
+peek = false
+show_label = false
+show_vpn_label = false
+type = "network"
+vpn_status = "both"
+
+[widget.ram]
+label_min_width = 32
+show_glyph = true
+show_value = true
+stat = "ram_pct"
+type = "sysmon"
+visualization = "none"
+
+[widget.small_gap]
+interactive = false
+length = 10
+type = "spacer"
+
+[widget.trash]
+glyph = "trash"
+tooltip = "Double left-click: empty Trash permanently. Right-click: open Trash."
+type = "custom_button"
+
+    [widget.trash.actions]
+    left = 'exec python3 "$HOME/.config/noctalia/trash-click.py" left'
+    middle = "none"
+    right = 'exec python3 "$HOME/.config/noctalia/trash-click.py" right'
+
+[widget.tray]
+hidden = [ "nm-applet" ]
+
+[widget.volume]
+device = "output"
+show_label = true
+type = "volume"
+
+[widget.workspaces]
+hide_when_empty = false
+label_source = "id"
+monitors = []
+show_labels = true
