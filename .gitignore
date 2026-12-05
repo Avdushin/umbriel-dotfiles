@@ -1,0 +1,10 @@
+# Local data never belongs in the public profile.
+.env
+.env.*
+*.local.toml
+*.local.zsh
+*.key
+*.pem
+*.bak
+*.backup*
+__pycache__/
